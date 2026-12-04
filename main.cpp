@@ -1,0 +1,43 @@
+#include <iostream>
+#include <windows.h>
+
+using namespace std;
+
+const double PI = 3.14159265358979;
+
+double ringArea(double R, double r) {
+    return PI * (R * R - r * r);
+}
+
+int main() {
+    SetConsoleOutputCP(CP_UTF8);
+    int choice;
+    double R, r;
+
+    do {
+        cout << "\n=== Вариант 18: Кольцо ===\n";
+        cout << "1. Вычислить площадь кольца\n";
+        cout << "0. Выход\n";
+        cout << "Выберите пункт: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                cout << "Введите внешний и внутренний радиусы R и r: ";
+                cin >> R >> r;
+                if (R > r && r > 0) {
+                    cout << "Площадь кольца: " << ringArea(R, r) << "\n";
+                } else {
+                    cout << "Ошибка: радиусы должны быть положительными, R должно быть больше r.\n";
+                }
+                break;
+            case 0:
+                cout << "Работа завершена.\n";
+                break;
+            default:
+                cout << "Такого пункта меню нет.\n";
+        }
+    } while (choice != 0);
+
+    return 0;
+}
