@@ -9,6 +9,10 @@ double ringArea(double R, double r) {
     return PI * (R * R - r * r);
 }
 
+double ringWidth(double R, double r) {
+    return R - r;
+}
+
 int main() {
     SetConsoleOutputCP(CP_UTF8);
     int choice;
@@ -17,6 +21,7 @@ int main() {
     do {
         cout << "\n=== Вариант 18: Кольцо ===\n";
         cout << "1. Вычислить площадь кольца\n";
+        cout << "2. Вычислить ширину кольца\n";
         cout << "0. Выход\n";
         cout << "Выберите пункт: ";
         cin >> choice;
@@ -27,6 +32,15 @@ int main() {
                 cin >> R >> r;
                 if (R > r && r > 0) {
                     cout << "Площадь кольца: " << ringArea(R, r) << "\n";
+                } else {
+                    cout << "Ошибка: радиусы должны быть положительными, R должно быть больше r.\n";
+                }
+                break;
+            case 2:
+                cout << "Введите внешний радиус R и внутренний радиус r: ";
+                cin >> R >> r;
+                if (R > r && r > 0) {
+                    cout << "Ширина кольца: " << ringWidth(R, r) << "\n";
                 } else {
                     cout << "Ошибка: радиусы должны быть положительными, R должно быть больше r.\n";
                 }
